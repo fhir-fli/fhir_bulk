@@ -1,5 +1,15 @@
 # fhir_bulk
 
+## [0.13.1]
+
+- NDJSON lines are read and written through the model's `fromJsonText` and
+  `toJsonText` (fhir_node 0.6.2), not `dart:convert` around a map, so a
+  decimal keeps its exact text (`1.50` stays `1.50`).
+  https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL
+  handle decimal values in ways that preserve and respect the precision of
+  the value as represented for presentation purposes". The same for the
+  OperationOutcome a `$import` answers with.
+
 ## [0.13.0]
 
 - One Bulk Data package for every FHIR version, revived from the 2024

@@ -41,9 +41,7 @@ class NdjsonStream<R extends FhirNode> {
     await for (final line in lines) {
       final R resource;
       try {
-        resource = model.fromJson(
-          jsonDecode(line.trim()) as Map<String, dynamic>,
-        );
+        resource = model.fromJsonText(line.trim());
       } on Object catch (e) {
         // The file's JSON is not ours: whatever decoding or the model
         // rejects.
@@ -58,8 +56,7 @@ class NdjsonStream<R extends FhirNode> {
   }
 
   /// [resources] as NDJSON lines, one each, without the line terminator.
-  Stream<String> encode(Stream<R> resources) =>
-      resources.map((r) => jsonEncode(model.toJson(r)));
+  Stream<String> encode(Stream<R> resources) => resources.map(model.toJsonText);
 
   /// Writes [lines] to [sink], one per line with `\n`, as they arrive, and
   /// returns how many were written. When [flush] is given (an `IOSink`'s

@@ -131,8 +131,7 @@ class BulkImportRequest<R extends FhirNode> {
 
     // Attempt to parse as OperationOutcome
     try {
-      final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      return model.fromJson(decoded);
+      return model.fromJsonText(response.body);
     } on Object catch (_) {
       // The server's JSON is not ours: whatever decoding or the model rejects.
       return _operationOutcome(
