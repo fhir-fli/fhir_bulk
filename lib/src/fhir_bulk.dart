@@ -24,7 +24,7 @@ class FhirBulk<R extends FhirNode> {
   String toNdJson(List<R> resources) {
     final buffer = StringBuffer();
     for (final resource in resources) {
-      buffer.writeln(jsonEncode(model.toJson(resource)));
+      buffer.writeln(model.toJsonText(resource));
     }
     final result = buffer.toString();
     // Remove trailing newline if present
@@ -45,8 +45,7 @@ class FhirBulk<R extends FhirNode> {
       final trimmed = line.trim();
       if (trimmed.isNotEmpty) {
         try {
-          final decoded = jsonDecode(trimmed) as Map<String, dynamic>;
-          resources.add(model.fromJson(decoded));
+          resources.add(model.fromJsonText(trimmed));
         } on Object catch (e) {
           // The file's JSON is not ours: whatever decoding or the model
           // rejects is one FormatException naming the line.

@@ -1,6 +1,6 @@
 name: fhir_bulk
 description: FHIR Bulk Data Access (NDJSON, compressed files, $export and $import) for every FHIR version, over the fhir_node reflection contract.
-version: 0.13.0
+version: 0.13.1
 homepage: https://www.fhirfli.dev/
 repository: https://github.com/fhir-fli/fhir_bulk
 issue_tracker: https://github.com/fhir-fli/fhir_bulk/issues
@@ -25,7 +25,7 @@ environment:
 
 dependencies:
   archive: ^4.0.9
-  fhir_node: ^0.6.1
+  fhir_node: ^0.6.2
   http: ^1.6.0
   mime: ^2.0.0
 
